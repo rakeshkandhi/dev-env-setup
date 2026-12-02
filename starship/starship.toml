@@ -2,7 +2,7 @@
 # Starship prompt — Catppuccin Mocha
 # =============================================================================
 # Installed to ~/.config/starship.toml on Linux. Requires a Nerd Font
-# (MesloLGS Nerd Font is installed by this repo).
+# (OpenMono Nerd is installed by this repo).
 # =============================================================================
 
 "$schema" = "https://starship.rs/config-schema.json"

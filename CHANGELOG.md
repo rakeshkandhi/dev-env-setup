@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Font is now [OpenMono](https://openmono.com)** (v1.001, SIL OFL): `install_fonts.sh` installs OpenMono and OpenMono Nerd from the `anomalyco/openmono` releases instead of MesloLGS Nerd Font. Alacritty uses `OpenMono Nerd`; `setup_rex.sh` sets Rex's terminal font to `OpenMono Nerd` (macOS app preference, applies after restarting Rex.app). Vim and Neovim run in the terminal and pick it up from there.
+
+### Fixed
+- `install_fonts.sh` stopped after copying the first font file: `((font_count++))` returns status 1 when the count is 0, which `set -e` treats as a failure.
+
 ## [1.0.1] - 2026-11-25
 
 tmux returns on Linux, and the fzf pickers in the shell and Rex now find gitignored files such as `.env` while still hiding dependency, build and cache folders.
