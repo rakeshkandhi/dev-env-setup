@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# install_fonts.sh — Install MesloLGS Nerd Font
+# install_fonts.sh — Install OpenMono and OpenMono Nerd
 # ==============================================================================
-# Downloads MesloLGS NF from nerd-fonts releases and installs to the
-# platform-appropriate font directory.
+# Downloads OpenMono (editors) and OpenMono Nerd (terminals, with icons) from
+# the anomalyco/openmono releases (https://openmono.com) and installs the .ttf
+# files to the platform-appropriate font directory.
 #   macOS : ~/Library/Fonts/
 #   Linux : ~/.local/share/fonts/
 # ==============================================================================
@@ -30,9 +31,10 @@ fi
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-FONT_NAME="Meslo"
-NERD_FONTS_VERSION="v3.3.0"
-DOWNLOAD_URL="https://github.com/ryanoasis/nerd-fonts/releases/download/${NERD_FONTS_VERSION}/${FONT_NAME}.zip"
+OPENMONO_VERSION="1.001"
+RELEASE_URL="https://github.com/anomalyco/openmono/releases/download/v${OPENMONO_VERSION}"
+# Release zips to install; each has its fonts under <zip>-<version>/ttf/.
+FONT_PACKAGES=(OpenMono OpenMonoNerd)
 
 # Platform-specific font directory
 case "${OS_TYPE}" in
@@ -42,48 +44,59 @@ case "${OS_TYPE}" in
 esac
 
 # ---------------------------------------------------------------------------
-# Check if MesloLGS Nerd Font is already installed
+# Check if a package is already installed (its Regular face is present)
 # ---------------------------------------------------------------------------
 is_font_installed() {
-    local count
-    count="$(find "${FONT_DIR}" -maxdepth 1 -iname '*MesloLGS*Nerd*' 2>/dev/null | wc -l)"
-    [[ "${count}" -gt 0 ]]
+    [[ -f "${FONT_DIR}/$1-Regular.ttf" ]]
+}
+
+# ---------------------------------------------------------------------------
+# Download one release zip and copy its .ttf files into FONT_DIR
+# ---------------------------------------------------------------------------
+install_package() {
+    local package="$1" tmp_dir="$2"
+    local zip="${tmp_dir}/${package}.zip"
+
+    _info "Downloading ${package} ${OPENMONO_VERSION} …"
+    curl -fsSL -o "${zip}" "${RELEASE_URL}/${package}-${OPENMONO_VERSION}.zip"
+    unzip -qo "${zip}" -d "${tmp_dir}/${package}"
+
+    local font_count=0
+    while IFS= read -r -d '' font_file; do
+        cp "${font_file}" "${FONT_DIR}/"
+        font_count=$((font_count + 1))
+    done < <(find "${tmp_dir}/${package}" -type f -path '*/ttf/*.ttf' -print0)
+
+    _ok "Installed ${font_count} ${package} font files to ${FONT_DIR}"
 }
 
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 main() {
-    _info "Checking for MesloLGS Nerd Font …"
+    _info "Checking for OpenMono fonts …"
 
-    if is_font_installed; then
-        _ok "MesloLGS Nerd Font already installed in ${FONT_DIR}"
-        return 0
-    fi
+    local missing=()
+    local package
+    for package in "${FONT_PACKAGES[@]}"; do
+        if is_font_installed "${package}"; then
+            _ok "${package} already installed in ${FONT_DIR}"
+        else
+            missing+=("${package}")
+        fi
+    done
+    [[ ${#missing[@]} -eq 0 ]] && return 0
 
-    # Ensure font directory exists
     mkdir -p "${FONT_DIR}"
 
-    # Create a temp directory for downloading
     local tmp_dir
     tmp_dir="$(mktemp -d)"
     # shellcheck disable=SC2064
     trap "rm -rf '${tmp_dir}'" EXIT
 
-    _info "Downloading ${FONT_NAME} Nerd Font (${NERD_FONTS_VERSION}) …"
-    curl -fsSL -o "${tmp_dir}/${FONT_NAME}.zip" "${DOWNLOAD_URL}"
-
-    _info "Extracting fonts to ${FONT_DIR} …"
-    unzip -qo "${tmp_dir}/${FONT_NAME}.zip" -d "${tmp_dir}/${FONT_NAME}"
-
-    # Copy only the .ttf files (skip the LICENSE and README)
-    local font_count=0
-    while IFS= read -r -d '' font_file; do
-        cp "${font_file}" "${FONT_DIR}/"
-        ((font_count++))
-    done < <(find "${tmp_dir}/${FONT_NAME}" -type f -name '*.ttf' -print0)
-
-    _ok "Installed ${font_count} font files to ${FONT_DIR}"
+    for package in "${missing[@]}"; do
+        install_package "${package}" "${tmp_dir}"
+    done
 
     # Rebuild font cache on Linux
     if [[ "${OS_TYPE}" == "linux" ]]; then
@@ -96,7 +109,7 @@ main() {
         fi
     fi
 
-    _ok "MesloLGS Nerd Font installation complete"
+    _ok "OpenMono installation complete"
 }
 
 main "$@"

@@ -93,19 +93,19 @@ white   = '#BAC2DE' # subtext1
 size = 11
 
 [font.normal]
-family = "MesloLGS Nerd Font"
+family = "OpenMono Nerd"
 style = "Regular"
 
 [font.bold]
-family = "MesloLGS Nerd Font"
+family = "OpenMono Nerd"
 style = "Bold"
 
 [font.italic]
-family = "MesloLGS Nerd Font"
+family = "OpenMono Nerd"
 style = "Italic"
 
 [font.bold_italic]
-family = "MesloLGS Nerd Font"
+family = "OpenMono Nerd"
 style = "Bold Italic"
 
 [keyboard]

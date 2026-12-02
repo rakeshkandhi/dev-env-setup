@@ -4,6 +4,7 @@
 # ==============================================================================
 # • Symlinks repo rex/init.lua   → ~/.config/rex/init.lua
 # • Symlinks scripts/rex-find    → ~/.local/bin/rex-find (file picker popup)
+# • Sets the terminal font to OpenMono Nerd (macOS app preference)
 # ==============================================================================
 set -euo pipefail
 
@@ -22,6 +23,9 @@ REX_CONFIG_DIR="${HOME}/.config/rex"
 REX_CONFIG_DST="${REX_CONFIG_DIR}/init.lua"
 REPO_REX_LUA="${REPO_DIR}/rex/init.lua"
 TIMESTAMP="$(date +%Y%m%d_%H%M%S)"
+# Rex keeps its terminal font in the app's preferences, not in init.lua.
+REX_DEFAULTS_DOMAIN="com.superlogical.rex"
+REX_TERMINAL_FONT="OpenMono Nerd"
 
 safe_symlink() {
     local src="$1"
@@ -65,6 +69,11 @@ main() {
 
     chmod +x "${SCRIPT_DIR}/rex-find"
     safe_symlink "${SCRIPT_DIR}/rex-find" "${HOME}/.local/bin/rex-find"
+
+    if [[ "$(uname -s)" == "Darwin" ]]; then
+        defaults write "${REX_DEFAULTS_DOMAIN}" Workspace.terminalFontName -string "${REX_TERMINAL_FONT}"
+        _ok "Rex terminal font set to ${REX_TERMINAL_FONT} (restart Rex.app to apply)"
+    fi
 
     if command -v rex &>/dev/null; then
         _info "Reloading Rex configuration …"

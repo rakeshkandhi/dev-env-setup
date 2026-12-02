@@ -61,7 +61,7 @@ print_banner() {
     ║         🔄  Dev Environment Updating  🔄             ║
     ║                                                      ║
     ║   Rex  •  Alacritty  •  tmux  •  Vim  •  Neovim      ║
-    ║   Catppuccin Mocha  •  MesloLGS Nerd Font            ║
+    ║   Catppuccin Mocha  •  OpenMono Nerd                 ║
     ║                                                      ║
     ╚══════════════════════════════════════════════════════╝
 EOF
@@ -72,7 +72,7 @@ EOF
     ║          🚀  Dev Environment Setup  🚀               ║
     ║                                                      ║
     ║   Rex  •  Alacritty  •  tmux  •  Vim  •  Neovim      ║
-    ║   Catppuccin Mocha  •  MesloLGS Nerd Font            ║
+    ║   Catppuccin Mocha  •  OpenMono Nerd                 ║
     ║                                                      ║
     ╚══════════════════════════════════════════════════════╝
 EOF
@@ -309,7 +309,7 @@ main() {
     fi
 
     run_step "deps"      "${SCRIPTS}/install_deps.sh"      "Install Dependencies"
-    run_step "fonts"     "${SCRIPTS}/install_fonts.sh"      "Install MesloLGS Nerd Font"
+    run_step "fonts"     "${SCRIPTS}/install_fonts.sh"      "Install OpenMono fonts"
     run_step "nvim"      "${SCRIPTS}/setup_nvim.sh"         "Setup Neovim Config"
     run_step "vim"       "${SCRIPTS}/setup_vim.sh"          "Setup Vim Config"
     run_step "tmux"      "${SCRIPTS}/setup_tmux.sh"         "Setup tmux Config & TPM (Linux only)"

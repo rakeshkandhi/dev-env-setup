@@ -1,7 +1,7 @@
 <p align="center">
   <h1 align="center">🚀 Dev Environment Setup</h1>
   <p align="center">
-    One-command setup for a unified <strong>Rex / Alacritty + tmux + Neovim</strong> development environment on macOS and Linux — themed with Catppuccin Mocha, powered by MesloLGS Nerd Font.
+    One-command setup for a unified <strong>Rex / Alacritty + tmux + Neovim</strong> development environment on macOS and Linux — themed with Catppuccin Mocha, set in OpenMono.
   </p>
   <p align="center">
     <img src="https://img.shields.io/badge/macOS-supported-000000?style=flat-square&logo=apple&logoColor=white" alt="macOS" />
@@ -28,7 +28,7 @@ Terminal tools that feel like one:
 What makes them feel like **one tool**:
 
 - 🎨 **Catppuccin Mocha** — identical color palette across all three configs
-- 🔤 **MesloLGS Nerd Font** — consistent icons and glyphs everywhere
+- 🔤 **[OpenMono](https://openmono.com)** — OpenMono in editors, OpenMono Nerd (with icons) in terminals
 - 📊 **Unified Status Bar** — [vim-tpipeline](https://github.com/vimpostor/vim-tpipeline) merges Neovim's lualine into tmux's status bar
 - 🧭 **Seamless Navigation** — `Ctrl-h/j/k/l` moves across Rex panes, tmux panes _and_ Neovim splits ([smart-splits.nvim](https://github.com/mrjones2014/smart-splits.nvim) + [vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator))
 - 📋 **Shared Clipboard** — yank in Neovim or tmux copy mode → system clipboard
@@ -88,7 +88,7 @@ The install script performs the following in order:
 | :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **OS Detection** | Auto-detects macOS or Linux distro (Ubuntu/Debian, Fedora, Arch) and selects the correct package manager                                                                                                |
 | **Dependencies** | Installs core tools via `brew` / `apt` / `dnf` / `pacman`: Neovim, tmux, ripgrep, fd, lazygit, and more                                                                                                 |
-| **Fonts**        | Downloads and installs **MesloLGS Nerd Font** from the [nerd-fonts](https://github.com/ryanoasis/nerd-fonts) releases                                                                                   |
+| **Fonts**        | Downloads and installs **OpenMono** and **OpenMono Nerd** from the [openmono](https://github.com/anomalyco/openmono) releases                                                                         |
 | **Neovim**       | Clones [`rakeshkandhi/nvim`](https://github.com/rakeshkandhi/nvim) to `~/.config/nvim` (with HTTPS fallback) — Lazy.nvim auto-installs all plugins on first launch                                      |
 | **Vim**          | Symlinks [`vim/vimrc`](vim/vimrc) to `~/.vimrc`                                                                                                                                                         |
 | **tmux**         | Symlinks tmux config to `~/.config/tmux/`, installs TPM, and auto-installs plugins non-interactively                                                                                                    |
@@ -315,7 +315,7 @@ dev-env-setup/
 └── scripts/
     ├── detect_os.sh        # OS & distro detection
     ├── install_deps.sh     # Dependency installation
-    ├── install_fonts.sh    # MesloLGS Nerd Font installer
+    ├── install_fonts.sh    # OpenMono font installer
     ├── setup_nvim.sh       # Neovim config setup
     ├── setup_vim.sh        # Vim config setup
     ├── setup_tmux.sh       # tmux config & TPM setup
@@ -367,11 +367,12 @@ If the text appears **orange**, true color is working. If not:
 <details>
 <summary><strong>Icons/glyphs not rendering (□ or ?)</strong></summary>
 
-The MesloLGS Nerd Font must be set as your terminal font:
+OpenMono Nerd must be set as your terminal font:
 
 - **Alacritty**: This is handled automatically by the config
-- **Other terminals**: Manually set the font to `MesloLGS Nerd Font` in your terminal's preferences
-- Verify the font is installed: `fc-list | grep -i meslo` (Linux) or check Font Book (macOS)
+- **Rex (macOS)**: `setup_rex.sh` sets it; restart Rex.app to apply
+- **Other terminals**: Manually set the font to `OpenMono Nerd` in your terminal's preferences
+- Verify the font is installed: `fc-list | grep -i openmono` (Linux) or check Font Book (macOS)
 
 </details>
 
