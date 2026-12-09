@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Claude Code status line** (`claude/`, `scripts/setup_claude.sh`): two-line status line with model, folder, branch, effort, 5-hour and 7-day limits, context bar, tokens, cost and session time. The new `claude` step (`--only claude` / `--no-claude`) links `claude/statusline.sh` into `~/.claude/` and sets `statusLine` in `settings.json`, keeping the other settings and backing up the old file. `claude/statusline.ps1` is the Windows copy, set up by hand (see README).
+
 ### Changed
 - **Font is now [OpenMono](https://openmono.com)** (v1.001, SIL OFL): `install_fonts.sh` installs OpenMono and OpenMono Nerd from the `anomalyco/openmono` releases instead of MesloLGS Nerd Font. Alacritty uses `OpenMono Nerd`; `setup_rex.sh` sets Rex's terminal font to `OpenMono Nerd` (macOS app preference, applies after restarting Rex.app). Vim and Neovim run in the terminal and pick it up from there.
 
