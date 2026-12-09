@@ -97,6 +97,7 @@ The install script performs the following in order:
 | **Starship**     | Installs **Starship prompt** (Linux only) and symlinks Catppuccin Mocha theme to `~/.config/starship.toml`                                                                                              |
 | **Shell**        | Configures `EDITOR=nvim`, aliases (`v`, plus `t` / `ta` on Linux), and full **fzf** integration (`eval`, `vf` / `fcd` / `fbr` / `fwt` / `fwa` / `fwr` / `fkill`, `cd **` / `kill **` completion) in `~/.zshrc` / `~/.bashrc` |
 | **Claude**       | Symlinks [`claude/statusline.sh`](claude/statusline.sh) to `~/.claude/statusline.sh` and sets `statusLine` in `~/.claude/settings.json` (other settings kept, old file backed up) |
+| **agy**          | Symlinks [`agy/statusline.sh`](agy/statusline.sh) to `~/.gemini/antigravity-cli/statusline.sh` and sets `statusLine` in that folder's `settings.json` — same status line for the Antigravity CLI |
 
 ### 4. Post-install steps
 
@@ -153,6 +154,7 @@ Don't need everything? Target specific components:
 ./install.sh --only rex        # Only setup Rex
 ./install.sh --only shell      # Only setup shell environment & aliases
 ./install.sh --only claude     # Only setup the Claude Code status line
+./install.sh --only agy        # Only setup the Antigravity CLI (agy) status line
 ./install.sh --only fonts      # Only install fonts
 ./install.sh --only deps       # Only install dependencies
 
@@ -174,6 +176,7 @@ Don't need everything? Target specific components:
 
 # Exclude the Claude Code status line
 ./install.sh --no-claude      # (aliases: --skip-claude, --exclude-claude)
+./install.sh --no-agy         # (aliases: --skip-agy, --exclude-agy)
 
 # Preview what would happen without making changes
 ./install.sh --dry-run
@@ -303,6 +306,9 @@ dev-env-setup/
 ├── install.sh              # Main installer / updater
 ├── README.md
 ├── LICENSE
+├── agy/
+│   ├── statusline.sh       # Antigravity CLI status line (macOS / Linux)
+│   └── statusline.ps1      # Same status line for Windows PowerShell
 ├── alacritty/
 │   └── alacritty.toml      # Alacritty configuration
 ├── claude/
@@ -334,6 +340,7 @@ dev-env-setup/
     ├── setup_starship.sh   # Starship prompt installer (Linux)
     ├── setup_shell.sh      # Shell env, aliases, fzf integration
     ├── setup_claude.sh     # Claude Code status line setup
+    ├── setup_agy.sh        # Antigravity CLI (agy) status line setup
     └── tmux_sessionizer.sh # Fuzzy project & session switcher helper (`ta` / `Ctrl-a f`)
 ```
 
@@ -350,6 +357,7 @@ dev-env-setup/
 | Vim       | `~/.vimrc`                | Symlink → this repo's `vim/vimrc`                                          |
 | Starship  | `~/.config/starship.toml` | Symlink → this repo's `starship/starship.toml` (Linux)                     |
 | Claude    | `~/.claude/statusline.sh` | Symlink → this repo's `claude/statusline.sh`; `statusLine` in `~/.claude/settings.json` |
+| agy       | `~/.gemini/antigravity-cli/statusline.sh` | Symlink → this repo's `agy/statusline.sh`; `statusLine` in `~/.gemini/antigravity-cli/settings.json` |
 
 > **Why symlinks?** Editing configs in the repo automatically updates the live config. No copying, no drift.
 
@@ -381,6 +389,27 @@ Line 2: context bar and % · tokens used / window · session cost · session tim
    ```
 
 Both scripts print the same bytes for the same input; change them together.
+
+### Antigravity CLI (agy)
+
+The same two lines and colours, from agy's payload. Differences from Claude Code:
+
+- **Limit slots** — agy sends named quota buckets, not 5-hour and 7-day limits. The bucket that resets soonest fills the first slot (with its countdown), the next one the second; used % is `1 − remaining_fraction`.
+- **Effort** — agy's `model.effort`, shown whenever the model has one.
+- **Session time** — agy sends none, so the script counts from the first time it sees the conversation (`${XDG_RUNTIME_DIR:-/tmp}/agy-statusline/`, `%TEMP%\agy-statusline\` on Windows).
+
+**macOS / Linux** — `./install.sh --only agy`. Needs `jq`.
+
+**Windows** — copy [`agy/statusline.ps1`](agy/statusline.ps1) to `%USERPROFILE%\.gemini\antigravity-cli\statusline.ps1`, then in that folder's `settings.json` add:
+
+```json
+"statusLine": {
+  "type": "command",
+  "command": "powershell.exe -NoProfile -File \"C:\\Users\\<you>\\.gemini\\antigravity-cli\\statusline.ps1\""
+}
+```
+
+`agy/statusline.sh` and `agy/statusline.ps1` print the same bytes for the same input; change them together.
 
 ---
 

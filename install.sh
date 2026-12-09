@@ -25,6 +25,7 @@
 #   9. Setup Starship Prompt (Linux only)
 #  10. Setup Shell Environment & Aliases
 #  11. Setup Claude Code status line
+#  12. Setup Antigravity CLI (agy) status line
 #
 # Supported platforms: macOS and Linux (Ubuntu/Debian, Fedora, Arch).
 set -euo pipefail
@@ -96,7 +97,7 @@ Commands:
 Options:
   --only <step>    Run only a specific step. Valid steps:
                      deps, fonts, nvim, vim, tmux, alacritty, rex, starship, shell,
-                     claude
+                     claude, agy
   --no-deps        Skip dependency installation
   --no-tmux        Skip tmux setup
                      (aliases: --skip-tmux, --exclude-tmux)
@@ -112,6 +113,8 @@ Options:
                      (aliases: --skip-shell, --exclude-shell)
   --no-claude      Skip Claude Code status line setup
                      (aliases: --skip-claude, --exclude-claude)
+  --no-agy         Skip Antigravity CLI (agy) status line setup
+                     (aliases: --skip-agy, --exclude-agy)
   --dry-run        Show what would be done without executing
   --help, -h       Show this help message
 
@@ -125,6 +128,7 @@ Examples:
   $(basename "$0") --only starship  # Only setup Starship prompt
   $(basename "$0") --only shell     # Only setup shell environment & aliases
   $(basename "$0") --only claude    # Only setup Claude Code status line
+  $(basename "$0") --only agy       # Only setup Antigravity CLI status line
   $(basename "$0") --no-deps        # Skip deps, do everything else
   $(basename "$0") --no-alacritty   # Skip Alacritty setup & config porting
   $(basename "$0") --no-starship    # Skip Starship setup
@@ -146,6 +150,7 @@ SKIP_REX=false
 SKIP_VIM=false
 SKIP_SHELL=false
 SKIP_CLAUDE=false
+SKIP_AGY=false
 DRY_RUN=false
 UPDATE_MODE=false
 
@@ -159,7 +164,7 @@ while [[ $# -gt 0 ]]; do
     case "$1" in
         --only)
             if [[ -z "${2:-}" ]]; then
-                _err "--only requires a step name (deps|fonts|nvim|vim|tmux|alacritty|rex|starship|shell|claude)"
+                _err "--only requires a step name (deps|fonts|nvim|vim|tmux|alacritty|rex|starship|shell|claude|agy)"
                 exit 1
             fi
             ONLY_STEP="$2"
@@ -197,6 +202,10 @@ while [[ $# -gt 0 ]]; do
             SKIP_CLAUDE=true
             shift
             ;;
+        --no-agy|--skip-agy|--exclude-agy)
+            SKIP_AGY=true
+            shift
+            ;;
         --dry-run)
             DRY_RUN=true
             shift
@@ -213,15 +222,15 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-export SKIP_TMUX SKIP_ALACRITTY SKIP_STARSHIP SKIP_REX SKIP_VIM SKIP_SHELL SKIP_CLAUDE UPDATE_MODE
+export SKIP_TMUX SKIP_ALACRITTY SKIP_STARSHIP SKIP_REX SKIP_VIM SKIP_SHELL SKIP_CLAUDE SKIP_AGY UPDATE_MODE
 
 # Validate --only step
 if [[ -n "${ONLY_STEP}" ]]; then
     case "${ONLY_STEP}" in
-        deps|fonts|nvim|vim|tmux|alacritty|rex|starship|shell|claude) ;;
+        deps|fonts|nvim|vim|tmux|alacritty|rex|starship|shell|claude|agy) ;;
         *)
             _err "Invalid step: ${ONLY_STEP}"
-            _err "Valid steps: deps, fonts, nvim, vim, tmux, alacritty, rex, starship, shell, claude"
+            _err "Valid steps: deps, fonts, nvim, vim, tmux, alacritty, rex, starship, shell, claude, agy"
             exit 1
             ;;
     esac
@@ -247,6 +256,7 @@ should_run() {
         vim)       [[ "${SKIP_VIM}" != true ]] ;;
         shell)     [[ "${SKIP_SHELL}" != true ]] ;;
         claude)    [[ "${SKIP_CLAUDE}" != true ]] ;;
+        agy)       [[ "${SKIP_AGY}" != true ]] ;;
         *)         return 0 ;;
     esac
 }
@@ -329,6 +339,7 @@ main() {
     run_step "starship"  "${SCRIPTS}/setup_starship.sh"     "Setup Starship Prompt (Linux only)"
     run_step "shell"     "${SCRIPTS}/setup_shell.sh"        "Setup Shell Environment & Aliases"
     run_step "claude"    "${SCRIPTS}/setup_claude.sh"        "Setup Claude Code Status Line"
+    run_step "agy"       "${SCRIPTS}/setup_agy.sh"           "Setup Antigravity CLI (agy) Status Line"
 
     # ------------------------------------------------------------------
     # Post-Install: clear the Neovim cache only when Neovim was touched
