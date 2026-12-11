@@ -2,10 +2,10 @@
 
 Complete keybinding reference for the **Rex / Alacritty + tmux + Neovim + fzf** setup.
 
-| Tool | Master Key |
-| :--- | :--- |
-| **tmux Prefix** | `Ctrl-a` _(remapped from Ctrl-b)_ |
-| **Neovim Leader** | `Space` |
+| Tool              | Master Key                        |
+| :---------------- | :-------------------------------- |
+| **tmux Prefix**   | `Ctrl-a` _(remapped from Ctrl-b)_ |
+| **Neovim Leader** | `Space`                           |
 
 ---
 
@@ -13,21 +13,21 @@ Complete keybinding reference for the **Rex / Alacritty + tmux + Neovim + fzf** 
 
 The same keys work identically in Rex panes, tmux panes **and** Neovim splits — no mode switching needed.
 
-| Shortcut | Action |
-| :--- | :--- |
-| `Ctrl-h` | Move focus **Left** |
-| `Ctrl-j` | Move focus **Down** |
-| `Ctrl-k` | Move focus **Up** |
+| Shortcut | Action               |
+| :------- | :------------------- |
+| `Ctrl-h` | Move focus **Left**  |
+| `Ctrl-j` | Move focus **Down**  |
+| `Ctrl-k` | Move focus **Up**    |
 | `Ctrl-l` | Move focus **Right** |
 
 ---
 
 ### Rex
 
-| Shortcut | Action |
-| :--- | :--- |
-| `Cmd+P` | Fuzzy-find a file in the focused pane's directory → open in **VS Code** |
-| `Cmd+O` | Fuzzy-find a file → open in **Neovim** (in the popup) |
+| Shortcut | Action                                                                  |
+| :------- | :---------------------------------------------------------------------- |
+| `Cmd+P`  | Fuzzy-find a file in the focused pane's directory → open in **VS Code** |
+| `Cmd+O`  | Fuzzy-find a file → open in **Neovim** (in the popup)                   |
 
 ---
 
@@ -35,20 +35,20 @@ The same keys work identically in Rex panes, tmux panes **and** Neovim splits �
 
 ### Detach & Re-attach
 
-| Shortcut / Command | Action |
-| :--- | :--- |
-| `Ctrl-a d` | **Detach** from tmux (leaves all processes running in background) |
-| `tmux a` | **Re-attach** to last active session |
-| `tmux a -t <name>` | Re-attach to a **specific named** session |
-| `tmux ls` | **List** all running background sessions |
-| `tmux new -s <name>` | Create a new named session |
-| `tmux kill-session -t <name>` | Kill a specific session |
+| Shortcut / Command            | Action                                                            |
+| :---------------------------- | :---------------------------------------------------------------- |
+| `Ctrl-a d`                    | **Detach** from tmux (leaves all processes running in background) |
+| `tmux a`                      | **Re-attach** to last active session                              |
+| `tmux a -t <name>`            | Re-attach to a **specific named** session                         |
+| `tmux ls`                     | **List** all running background sessions                          |
+| `tmux new -s <name>`          | Create a new named session                                        |
+| `tmux kill-session -t <name>` | Kill a specific session                                           |
 
 ### Session State (tmux-resurrect)
 
-| Shortcut | Action |
-| :--- | :--- |
-| `Ctrl-a Ctrl-s` | **Save** full session layout & pane state |
+| Shortcut        | Action                                      |
+| :-------------- | :------------------------------------------ |
+| `Ctrl-a Ctrl-s` | **Save** full session layout & pane state   |
 | `Ctrl-a Ctrl-r` | **Restore** saved session layout on startup |
 
 > 💡 `tmux-continuum` auto-saves every 15 minutes and auto-restores on tmux start.
@@ -59,38 +59,38 @@ The same keys work identically in Rex panes, tmux panes **and** Neovim splits �
 
 ### Windows (Tabs)
 
-| Shortcut | Action |
-| :--- | :--- |
-| `Ctrl-a f` | **Tmux Sessionizer** — fuzzy-find project folder & switch/create session |
-| `Ctrl-a c` | **Create** new window (opens in current working directory) |
-| `Ctrl-a ,` | **Rename** current window |
-| `Ctrl-a 1` .. `9` | **Jump** directly to window 1–9 |
-| `Ctrl-a n` / `Ctrl-a p` | Switch to **Next / Previous** window |
-| `Ctrl-a &` | **Close** current window |
+| Shortcut                | Action                                                                   |
+| :---------------------- | :----------------------------------------------------------------------- |
+| `Ctrl-a f`              | **Tmux Sessionizer** — fuzzy-find project folder & switch/create session |
+| `Ctrl-a c`              | **Create** new window (opens in current working directory)               |
+| `Ctrl-a ,`              | **Rename** current window                                                |
+| `Ctrl-a 1` .. `9`       | **Jump** directly to window 1–9                                          |
+| `Ctrl-a n` / `Ctrl-a p` | Switch to **Next / Previous** window                                     |
+| `Ctrl-a &`              | **Close** current window                                                 |
 
 > 💡 Windows auto-rename to your current directory name (e.g. `dev-env-setup`, `nvim`, `api`).
 
 ### Panes (Splits)
 
-| Shortcut | Action |
-| :--- | :--- |
-| `Ctrl-a \` | **Split Vertically** (Left / Right) — opens in current path |
+| Shortcut   | Action                                                        |
+| :--------- | :------------------------------------------------------------ |
+| `Ctrl-a \` | **Split Vertically** (Left / Right) — opens in current path   |
 | `Ctrl-a -` | **Split Horizontally** (Top / Bottom) — opens in current path |
-| `Ctrl-a z` | **Toggle Zoom** — maximise active pane / restore |
-| `Ctrl-a x` | **Close / Kill** active pane |
-| `Ctrl-a H` | Resize pane **Left** by 5 units |
-| `Ctrl-a J` | Resize pane **Down** by 5 units |
-| `Ctrl-a K` | Resize pane **Up** by 5 units |
-| `Ctrl-a L` | Resize pane **Right** by 5 units |
+| `Ctrl-a z` | **Toggle Zoom** — maximise active pane / restore              |
+| `Ctrl-a x` | **Close / Kill** active pane                                  |
+| `Ctrl-a H` | Resize pane **Left** by 5 units                               |
+| `Ctrl-a J` | Resize pane **Down** by 5 units                               |
+| `Ctrl-a K` | Resize pane **Up** by 5 units                                 |
+| `Ctrl-a L` | Resize pane **Right** by 5 units                              |
 
 ### TPM Plugin Management
 
-| Shortcut | Action |
-| :--- | :--- |
-| `Ctrl-a I` | **Install** new plugins listed in `tmux.conf` |
-| `Ctrl-a U` | **Update** existing tmux plugins |
-| `Ctrl-a Alt-u` | **Remove** / clean unlisted plugins |
-| `Ctrl-a r` | **Reload** `tmux.conf` in place |
+| Shortcut       | Action                                        |
+| :------------- | :-------------------------------------------- |
+| `Ctrl-a I`     | **Install** new plugins listed in `tmux.conf` |
+| `Ctrl-a U`     | **Update** existing tmux plugins              |
+| `Ctrl-a Alt-u` | **Remove** / clean unlisted plugins           |
+| `Ctrl-a r`     | **Reload** `tmux.conf` in place               |
 
 ---
 
@@ -100,20 +100,20 @@ Both tmux and Neovim sync with the **OS system clipboard** (`pbcopy` on macOS / 
 
 ### tmux Copy Mode (Vi-style)
 
-| Shortcut | Action |
-| :--- | :--- |
-| `Ctrl-a [` | **Enter Copy Mode** |
-| `h` / `j` / `k` / `l` | Move cursor |
-| `w` / `b` | Move word forward / backward |
-| `0` / `$` | Jump to start / end of line |
-| `/` | Search forward in scrollback |
-| `v` | Start **Visual Selection** |
-| `y` | **Yank** selection → system clipboard & exit |
-| `Mouse Drag` | Auto-yank drag selection to system clipboard |
-| `Ctrl-a ]` | Paste from tmux copy buffer |
-| `Ctrl-a g` | **Yank git branch** of the active pane's directory → system clipboard & tmux buffer |
-| `Ctrl-a y` | **Yank current path** of the active pane → system clipboard & tmux buffer |
-| `Cmd+V` (Mac) / `Ctrl+Shift+V` (Linux) | Paste from system clipboard anywhere |
+| Shortcut                               | Action                                                                              |
+| :------------------------------------- | :---------------------------------------------------------------------------------- |
+| `Ctrl-a [`                             | **Enter Copy Mode**                                                                 |
+| `h` / `j` / `k` / `l`                  | Move cursor                                                                         |
+| `w` / `b`                              | Move word forward / backward                                                        |
+| `0` / `$`                              | Jump to start / end of line                                                         |
+| `/`                                    | Search forward in scrollback                                                        |
+| `v`                                    | Start **Visual Selection**                                                          |
+| `y`                                    | **Yank** selection → system clipboard & exit                                        |
+| `Mouse Drag`                           | Auto-yank drag selection to system clipboard                                        |
+| `Ctrl-a ]`                             | Paste from tmux copy buffer                                                         |
+| `Ctrl-a g`                             | **Yank git branch** of the active pane's directory → system clipboard & tmux buffer |
+| `Ctrl-a y`                             | **Yank current path** of the active pane → system clipboard & tmux buffer           |
+| `Cmd+V` (Mac) / `Ctrl+Shift+V` (Linux) | Paste from system clipboard anywhere                                                |
 
 ### Neovim Clipboard
 
@@ -126,18 +126,18 @@ Both tmux and Neovim sync with the **OS system clipboard** (`pbcopy` on macOS / 
 
 ### 🔭 Telescope — Fuzzy Finder
 
-| Shortcut | Action |
-| :--- | :--- |
+| Shortcut   | Action                                                                               |
+| :--------- | :----------------------------------------------------------------------------------- |
 | `Space ff` | **Find Files** in project (ignores `node_modules`, `dist`, `.git`, lock files, etc.) |
-| `Space fg` | **Live Grep** — search text across all project files |
-| `Space fw` | **Grep word** under cursor across project |
-| `Space fb` | **Search Buffers** — switch between open files |
-| `Space fd` | **Diagnostics** — list all LSP errors/warnings |
-| `Space fs` | **Document Symbols** — list functions/vars in current file |
-| `Space fS` | **Workspace Symbols** — list symbols across entire project |
-| `Space fh` | **Help Tags** — search Neovim documentation |
-| `Space fk` | **Keymaps** — search all active keybindings |
-| `Space fc` | **Commands** — search Neovim commands |
+| `Space fg` | **Live Grep** — search text across all project files                                 |
+| `Space fw` | **Grep word** under cursor across project                                            |
+| `Space fb` | **Search Buffers** — switch between open files                                       |
+| `Space fd` | **Diagnostics** — list all LSP errors/warnings                                       |
+| `Space fs` | **Document Symbols** — list functions/vars in current file                           |
+| `Space fS` | **Workspace Symbols** — list symbols across entire project                           |
+| `Space fh` | **Help Tags** — search Neovim documentation                                          |
+| `Space fk` | **Keymaps** — search all active keybindings                                          |
+| `Space fc` | **Commands** — search Neovim commands                                                |
 
 > 💡 Inside Telescope file picker: `Ctrl-y` (Insert mode) or `y` (Normal mode) copies the selected file path to clipboard.
 
@@ -145,13 +145,13 @@ Both tmux and Neovim sync with the **OS system clipboard** (`pbcopy` on macOS / 
 
 A persistent left sidebar (like nvim-tree/neo-tree) — picking a file opens it in your **main window**, and the sidebar stays open.
 
-| Shortcut | Action |
-| :--- | :--- |
-| `Space e` | **Toggle** tree-view file explorer sidebar (left) |
-| `Enter` | Open the selected file **in your main window** (sidebar stays open) |
-| `%` | **Create a new file** in your main window |
-| `d` | Create a new **directory** |
-| `-` | Go **up** a directory |
+| Shortcut  | Action                                                              |
+| :-------- | :------------------------------------------------------------------ |
+| `Space e` | **Toggle** tree-view file explorer sidebar (left)                   |
+| `Enter`   | Open the selected file **in your main window** (sidebar stays open) |
+| `%`       | **Create a new file** in your main window                           |
+| `d`       | Create a new **directory**                                          |
+| `-`       | Go **up** a directory                                               |
 
 ### 🧠 Code Navigation & LSP
 
@@ -159,130 +159,138 @@ A persistent left sidebar (like nvim-tree/neo-tree) — picking a file opens it 
 
 These keymaps work out of the box with no configuration:
 
-| Shortcut | Action |
-| :--- | :--- |
-| `grn` | **Rename** symbol |
-| `gra` | **Code Action** / Quick Fix (Normal & Visual) |
-| `grr` | **Go to References** |
-| `gri` | **Go to Implementation** |
-| `gO` | **Document Symbols** / Table of Contents |
-| `Ctrl-S` (Insert mode) | **Signature Help** |
+| Shortcut               | Action                                        |
+| :--------------------- | :-------------------------------------------- |
+| `grn`                  | **Rename** symbol                             |
+| `gra`                  | **Code Action** / Quick Fix (Normal & Visual) |
+| `grr`                  | **Go to References**                          |
+| `gri`                  | **Go to Implementation**                      |
+| `gO`                   | **Document Symbols** / Table of Contents      |
+| `Ctrl-S` (Insert mode) | **Signature Help**                            |
 
 #### Custom Keymaps
 
-| Shortcut | Action |
-| :--- | :--- |
-| `gd` | **Go to Definition** (Telescope picker) |
-| `gr` | **Go to References** (Telescope picker) |
-| `gi` | **Go to Implementation** (Telescope picker) |
-| `gt` | **Go to Type Definition** (Telescope picker) |
-| `K` | **Hover Documentation** (rounded float window) |
-| `Space rn` | **Rename** symbol across entire workspace |
-| `Space ca` | **Code Action** / Quick Fix / CSpell word fix |
-| `Space q` | Open **Diagnostic List** in location list |
-| `gl` | Open **Diagnostic Float** for current line |
-| `[d` / `]d` | Jump to **Previous / Next Diagnostic** |
-| `Alt + ←` | **Jump Back** in jump list (`C-o`) |
-| `Alt + →` | **Jump Forward** in jump list (`C-i`) |
+| Shortcut    | Action                                         |
+| :---------- | :--------------------------------------------- |
+| `gd`        | **Go to Definition** (Telescope picker)        |
+| `gr`        | **Go to References** (Telescope picker)        |
+| `gi`        | **Go to Implementation** (Telescope picker)    |
+| `gt`        | **Go to Type Definition** (Telescope picker)   |
+| `K`         | **Hover Documentation** (rounded float window) |
+| `Space rn`  | **Rename** symbol across entire workspace      |
+| `Space ca`  | **Code Action** / Quick Fix / CSpell word fix  |
+| `Space q`   | Open **Diagnostic List** in location list      |
+| `gl`        | Open **Diagnostic Float** for current line     |
+| `[d` / `]d` | Jump to **Previous / Next Diagnostic**         |
+| `Alt + ←`   | **Jump Back** in jump list (`C-o`)             |
+| `Alt + →`   | **Jump Forward** in jump list (`C-i`)          |
 
 > 💡 LSP server configs live in native `lsp/*.lua` directory files (Neovim 0.11+ auto-discovery), no `nvim-lspconfig`. Servers/formatters/linters are installed by `dev-env-setup`'s `install_deps.sh` (not Mason): `pyright`, `ts_ls`, `html`, `cssls`, `tailwindcss`, `jsonls`, `yamlls`, `bashls`, `clangd`, `lua_ls`, `cspell_ls`.
 
 ### ✍️ Autocompletion (native `vim.lsp.completion`, no plugin)
 
-| Shortcut | Action |
-| :--- | :--- |
-| _(automatic)_ | Completion menu **pops up as you type** — no trigger key needed |
-| `Ctrl-n` / `Ctrl-p` | Select **next / previous** completion item |
-| `Ctrl-y` | **Confirm** selected completion |
-| `Ctrl-e` | **Dismiss / abort** completion menu |
-| `Ctrl-x Ctrl-o` | **Force-trigger** completion manually (rarely needed) |
+| Shortcut            | Action                                                          |
+| :------------------ | :-------------------------------------------------------------- |
+| _(automatic)_       | Completion menu **pops up as you type** — no trigger key needed |
+| `Ctrl-n` / `Ctrl-p` | Select **next / previous** completion item                      |
+| `Ctrl-y`            | **Confirm** selected completion                                 |
+| `Ctrl-e`            | **Dismiss / abort** completion menu                             |
+| `Ctrl-x Ctrl-o`     | **Force-trigger** completion manually (rarely needed)           |
 
 ### 🧩 Snippets (built-in `vim.snippet`, 0.10+)
 
-| Shortcut | Action | Mode |
-| :--- | :--- | :--- |
-| `Tab` | Jump to **next** snippet tabstop | Insert, Select |
+| Shortcut    | Action                               | Mode           |
+| :---------- | :----------------------------------- | :------------- |
+| `Tab`       | Jump to **next** snippet tabstop     | Insert, Select |
 | `Shift-Tab` | Jump to **previous** snippet tabstop | Insert, Select |
 
 > 💡 LSP-provided snippets expand with placeholder jumping (`$1`/`$2` tabstops) — use `Tab`/`Shift-Tab` to navigate through them.
 
 ### 📁 Code Folding (treesitter-powered, async)
 
-| Shortcut | Action |
-| :--- | :--- |
-| `za` | **Toggle** fold under cursor |
-| `zo` | **Open** fold under cursor |
-| `zc` | **Close** fold under cursor |
-| `zR` | **Open all** folds in file |
-| `zM` | **Close all** folds in file |
+| Shortcut | Action                       |
+| :------- | :--------------------------- |
+| `za`     | **Toggle** fold under cursor |
+| `zo`     | **Open** fold under cursor   |
+| `zc`     | **Close** fold under cursor  |
+| `zR`     | **Open all** folds in file   |
+| `zM`     | **Close all** folds in file  |
 
 > 💡 Folding uses `vim.treesitter.foldexpr()` — folds are syntax-aware (function bodies, class blocks, etc.), not indentation-based. Starts with all folds open.
 
 ### 🔎 Inlay Hints & Toggles
 
-| Shortcut | Action |
-| :--- | :--- |
+| Shortcut   | Action                                                         |
+| :--------- | :------------------------------------------------------------- |
 | `Space ti` | Toggle **LSP inlay hints** (type annotations, parameter names) |
-| `Space tb` | Toggle **inline Git blame** on current line |
-| `Space ?` | Show **all buffer-local keymaps** in which-key popup |
+| `Space tb` | Toggle **inline Git blame** on current line                    |
+| `Space ?`  | Show **all buffer-local keymaps** in which-key popup           |
 
 ### 🖊️ Formatting & Linting (native, no conform.nvim)
 
-| Shortcut / Trigger | Action |
-| :--- | :--- |
-| `Alt-Shift-F` | **Manually format** current document |
-| _On save_ | **Auto-format**: `lua` → `stylua` · `python` → `ruff format` · `js/ts/jsx/tsx/json/jsonc/css/html/yaml/markdown` → `prettier` |
-| _On save / enter / leave insert_ | **Auto-lint**: `python` → `ruff` · `js/ts/jsx/tsx` → `eslint_d` |
+| Shortcut / Trigger               | Action                                                                                                                        |
+| :------------------------------- | :---------------------------------------------------------------------------------------------------------------------------- |
+| `Alt-Shift-F`                    | **Manually format** current document                                                                                          |
+| _On save_                        | **Auto-format**: `lua` → `stylua` · `python` → `ruff format` · `js/ts/jsx/tsx/json/jsonc/css/html/yaml/markdown` → `prettier` |
+| _On save / enter / leave insert_ | **Auto-lint**: `python` → `ruff` · `js/ts/jsx/tsx` → `eslint_d`                                                               |
 
 ### 💬 Comments (Neovim built-in, 0.10+)
 
-| Shortcut | Action | Mode |
-| :--- | :--- | :--- |
-| `gcc` | Toggle **line comment** | Normal |
-| `gc` | Toggle **comment** on selection | Visual |
-| `gcA` | Add comment at **end of line** | Normal |
+| Shortcut      | Action                                     | Mode   |
+| :------------ | :----------------------------------------- | :----- |
+| `gcc`         | Toggle **line comment**                    | Normal |
+| `gc`          | Toggle **comment** on selection            | Visual |
+| `gcA`         | Add comment at **end of line**             | Normal |
 | `gco` / `gcO` | Add comment **below / above** current line | Normal |
 
 > 💡 Uses each buffer's own `commentstring` (`--` in Lua, `#` in Python/shell, `//` in JS/TS, etc).
 
 ### ✏️ Line & Selection Editing
 
-| Shortcut | Action | Mode |
-| :--- | :--- | :--- |
-| `Alt-j` | Move line / selection **Down** | Normal, Insert, Visual |
-| `Alt-k` | Move line / selection **Up** | Normal, Insert, Visual |
-| `<Esc>` | Clear **search highlights** (`nohlsearch`) | Normal |
+| Shortcut | Action                                     | Mode                   |
+| :------- | :----------------------------------------- | :--------------------- |
+| `Alt-j`  | Move line / selection **Down**             | Normal, Insert, Visual |
+| `Alt-k`  | Move line / selection **Up**               | Normal, Insert, Visual |
+| `<Esc>`  | Clear **search highlights** (`nohlsearch`) | Normal                 |
 
 > 💡 **Mac Users**: `option_as_alt = "Both"` is set in Alacritty — your Mac `Option` key acts as `Alt` for `Alt+j` / `Alt+k`.
 
-
 ### 🌿 Git Integration (Gitsigns & Telescope)
 
-| Shortcut | Action |
-| :--- | :--- |
-| `]h` / `[h` | Jump to **Next / Previous Git Hunk** |
-| `Space hs` | **Stage hunk** (also works on visual selection) |
-| `Space hr` | **Reset hunk** (also works on visual selection) |
-| `Space hS` | **Stage entire buffer** |
-| `Space hR` | **Reset entire buffer** |
-| `Space hu` | **Undo** last staged hunk |
-| `Space hp` | **Preview hunk** in float window |
-| `Space hi` | **Preview hunk inline** |
-| `Space hb` | **Full Git blame** for current line |
-| `Space hy` | **Copy commit hash** of blame for current line to clipboard |
-| `Space hd` | **Diff this** file against HEAD |
-| `Space tb` | **Toggle** inline Git blame on current line |
-| `Space gc` | **Browse Git Commits** in Telescope |
-| `Space gb` | **Browse Git Branches** in Telescope |
-| `Space gs` | **Browse Git Status** in Telescope |
+| Shortcut    | Action                                                      |
+| :---------- | :---------------------------------------------------------- |
+| `]h` / `[h` | Jump to **Next / Previous Git Hunk**                        |
+| `Space hs`  | **Stage hunk** (also works on visual selection)             |
+| `Space hr`  | **Reset hunk** (also works on visual selection)             |
+| `Space hS`  | **Stage entire buffer**                                     |
+| `Space hR`  | **Reset entire buffer**                                     |
+| `Space hu`  | **Undo** last staged hunk                                   |
+| `Space hp`  | **Preview hunk** in float window                            |
+| `Space hi`  | **Preview hunk inline**                                     |
+| `Space hb`  | **Full Git blame** for current line                         |
+| `Space hy`  | **Copy commit hash** of blame for current line to clipboard |
+| `Space hd`  | **Diff this** file against HEAD                             |
+| `Space tb`  | **Toggle** inline Git blame on current line                 |
+| `Space gc`  | **Browse Git Commits** in Telescope                         |
+| `Space gb`  | **Browse Git Branches** in Telescope                        |
+| `Space gs`  | **Browse Git Status** in Telescope                          |
 
 ### ⏪ Undo History (Undotree)
 
-| Shortcut | Action |
-| :--- | :--- |
+| Shortcut  | Action                                                       |
+| :-------- | :----------------------------------------------------------- |
 | `Space u` | **Toggle Undotree** — visual branch tree of all edit history |
 
 > 💡 Undotree persists undo history **across sessions** — recover changes from days ago even after closing Neovim.
+
+### 📝 Markdown Preview (live-preview.nvim)
+
+| Shortcut   | Action                                                                     |
+| :--------- | :------------------------------------------------------------------------- |
+| `Space mp` | **Start Markdown Preview** — live browser view of the current file         |
+| `Space mc` | **Close Markdown Preview** — stop the preview server                       |
+
+> 💡 Updates as you type, with scrolling that follows Neovim. Renders Mermaid diagrams, KaTeX math, GitHub alerts (`> [!NOTE]`) and task-list checkboxes.
 
 ---
 
@@ -292,49 +300,49 @@ A lightweight `~/.vimrc` for machines without Neovim. Leader is also `Space`.
 
 ### Quick Actions
 
-| Shortcut | Action | Mode |
-| :--- | :--- | :--- |
+| Shortcut  | Action                   | Mode   |
+| :-------- | :----------------------- | :----- |
 | `Space w` | **Save** file (`:write`) | Normal |
-| `Space q` | **Quit** (`:quit`) | Normal |
-| `Space x` | **Save & Quit** (`:x`) | Normal |
+| `Space q` | **Quit** (`:quit`)       | Normal |
+| `Space x` | **Save & Quit** (`:x`)   | Normal |
 
 ### Navigation & Scrolling
 
-| Shortcut | Action | Mode |
-| :--- | :--- | :--- |
-| `H` | Jump to **first non-blank** character of line | Normal |
-| `L` | Jump to **end of line** | Normal |
-| `Ctrl-d` | Scroll **down** half page (cursor stays centred) | Normal |
-| `Ctrl-u` | Scroll **up** half page (cursor stays centred) | Normal |
-| `n` / `N` | Next / Previous **search result** (centred) | Normal |
-| `Esc` | Clear **search highlights** | Normal |
+| Shortcut  | Action                                           | Mode   |
+| :-------- | :----------------------------------------------- | :----- |
+| `H`       | Jump to **first non-blank** character of line    | Normal |
+| `L`       | Jump to **end of line**                          | Normal |
+| `Ctrl-d`  | Scroll **down** half page (cursor stays centred) | Normal |
+| `Ctrl-u`  | Scroll **up** half page (cursor stays centred)   | Normal |
+| `n` / `N` | Next / Previous **search result** (centred)      | Normal |
+| `Esc`     | Clear **search highlights**                      | Normal |
 
 ### Line & Selection Editing
 
-| Shortcut | Action | Mode |
-| :--- | :--- | :--- |
-| `J` | Move selection **Down** | Visual |
-| `K` | Move selection **Up** | Visual |
-| `<` | Indent **left** (keeps selection) | Visual |
-| `>` | Indent **right** (keeps selection) | Visual |
+| Shortcut | Action                             | Mode   |
+| :------- | :--------------------------------- | :----- |
+| `J`      | Move selection **Down**            | Visual |
+| `K`      | Move selection **Up**              | Visual |
+| `<`      | Indent **left** (keeps selection)  | Visual |
+| `>`      | Indent **right** (keeps selection) | Visual |
 
 ### Command-line Shortcuts
 
-| Shortcut | Action |
-| :--- | :--- |
+| Shortcut | Action                            |
+| :------- | :-------------------------------- |
 | `Ctrl-a` | Jump to **start** of command line |
-| `Ctrl-e` | Jump to **end** of command line |
+| `Ctrl-e` | Jump to **end** of command line   |
 
 ### Notable Settings
 
-| Feature | Detail |
-| :--- | :--- |
-| **Relative Line Numbers** | `relativenumber` enabled |
-| **Persistent Undo** | `undofile` in `~/.vim/undodir` — survives closing Vim |
-| **System Clipboard** | `clipboard=unnamed` — yanks go to OS clipboard |
-| **Mouse** | `mouse=a` — full mouse support |
-| **Scroll Context** | `scrolloff=8` — always 8 lines above/below cursor |
-| **Smart Search** | `ignorecase` + `smartcase` |
+| Feature                   | Detail                                                     |
+| :------------------------ | :--------------------------------------------------------- |
+| **Relative Line Numbers** | `relativenumber` enabled                                   |
+| **Persistent Undo**       | `undofile` in `~/.vim/undodir` — survives closing Vim      |
+| **System Clipboard**      | `clipboard=unnamed` — yanks go to OS clipboard             |
+| **Mouse**                 | `mouse=a` — full mouse support                             |
+| **Scroll Context**        | `scrolloff=8` — always 8 lines above/below cursor          |
+| **Smart Search**          | `ignorecase` + `smartcase`                                 |
 | **Whitespace Indicators** | `list` + `listchars` — visible tabs, trailing spaces, nbsp |
 
 ---
@@ -343,47 +351,47 @@ A lightweight `~/.vimrc` for machines without Neovim. Leader is also `Space`.
 
 ### Shell Aliases
 
-| Command | Action |
-| :--- | :--- |
-| `v` | Open Neovim (`nvim`) |
-| `t` | Open tmux |
-| `ta` | **Tmux Sessionizer** — fuzzy-find project folder & switch/create session |
+| Command | Action                                                                   |
+| :------ | :----------------------------------------------------------------------- |
+| `v`     | Open Neovim (`nvim`)                                                     |
+| `t`     | Open tmux                                                                |
+| `ta`    | **Tmux Sessionizer** — fuzzy-find project folder & switch/create session |
 
 ### fzf Key Bindings (everywhere in the shell)
 
-| Shortcut | Action |
-| :--- | :--- |
-| `Ctrl-T` | Fuzzy-find **files** with live preview → paste path to command line |
-| `Ctrl-R` | Fuzzy-search **command history** |
-| `Alt-C` | Fuzzy-find **directory** → `cd` into it |
-| `Ctrl-u` / `Ctrl-d` | Scroll fzf **preview pane** up / down |
+| Shortcut            | Action                                                              |
+| :------------------ | :------------------------------------------------------------------ |
+| `Ctrl-T`            | Fuzzy-find **files** with live preview → paste path to command line |
+| `Ctrl-R`            | Fuzzy-search **command history**                                    |
+| `Alt-C`             | Fuzzy-find **directory** → `cd` into it                             |
+| `Ctrl-u` / `Ctrl-d` | Scroll fzf **preview pane** up / down                               |
 
 > File and directory pickers show gitignored files (e.g. `.env`). Only paths listed in `fzf/ignore` (`.git`, `node_modules/`, `dist/`, `build/`, `target/`, `.venv/`, lock files, ...) are hidden.
 
 ### fzf Tab Completion (`**`)
 
-| Example | Action |
-| :--- | :--- |
-| `cd **<Tab>` | Fuzzy-complete a directory, then `cd` |
-| `kill **<Tab>` | Fuzzy-pick a process to kill |
+| Example                      | Action                                     |
+| :--------------------------- | :----------------------------------------- |
+| `cd **<Tab>`                 | Fuzzy-complete a directory, then `cd`      |
+| `kill **<Tab>`               | Fuzzy-pick a process to kill               |
 | `v **<Tab>` / `nvim **<Tab>` | Fuzzy-complete a file, then open in Neovim |
 
 ### Shell Helper Functions
 
-| Command | Action |
-| :--- | :--- |
-| `vf` | Fuzzy-find file(s) with live preview → open in Neovim |
-| `vf <query>` | Same, but start with a pre-filtered query |
-| `fcd` | Fuzzy-find a directory → `cd` into it |
-| `fcd <path>` | Same, searching under a specific `<path>` |
-| `fbr` | Fuzzy-find a git branch (local + remote) → check it out; already checked out in another worktree? switches there instead |
-| `fwt` | Fuzzy-switch between existing git worktrees (path + branch shown) |
-| `fwa` | Fuzzy-pick a branch → create a worktree for it and `cd` in |
-| `fwa <branch>` | Same, for a specific (existing or brand-new) branch |
-| `fwr` | Fuzzy-pick a worktree (never the main one) → remove it |
-| `fwr -f` | Same, but force-remove even with uncommitted changes |
-| `fkill` | Fuzzy-pick process(es) → `kill -9` them |
-| `fkill 15` | Same, but send `SIGTERM` (`kill -15`) |
+| Command        | Action                                                                                                                   |
+| :------------- | :----------------------------------------------------------------------------------------------------------------------- |
+| `vf`           | Fuzzy-find file(s) with live preview → open in Neovim                                                                    |
+| `vf <query>`   | Same, but sta with a pre-filtered query                                                                                  |
+| `fcd`          | Fuzzy-find a directory → `cd` into it                                                                                    |
+| `fcd <path>`   | Same, searching under a specific `<path>`                                                                                |
+| `fbr`          | Fuzzy-find a git branch (local + remote) → check it out; already checked out in another worktree? switches there instead |
+| `fwt`          | Fuzzy-switch between existing git worktrees (path + branch shown)                                                        |
+| `fwa`          | Fuzzy-pick a branch → create a worktree for it and `cd` in                                                               |
+| `fwa <branch>` | Same, for a specific (existing or brand-new) branch                                                                      |
+| `fwr`          | Fuzzy-pick a worktree (never the main one) → remove it                                                                   |
+| `fwr -f`       | Same, but force-remove even with uncommitted changes                                                                     |
+| `fkill`        | Fuzzy-pick process(es) → `kill -9` them                                                                                  |
+| `fkill 15`     | Same, but send `SIGTERM` (`kill -15`)                                                                                    |
 
 > 💡 **Multi-select**: In `vf` and `fkill`, press `Tab` to mark multiple items, then `Enter` to act on all.
 
@@ -391,26 +399,26 @@ A lightweight `~/.vimrc` for machines without Neovim. Leader is also `Space`.
 
 ## 🚀 8. Configuration Highlights & Behaviours
 
-| Feature | Detail |
-| :--- | :--- |
-| **macOS Option Key** | `option_as_alt = "Both"` in Alacritty → `Alt+j`/`Alt+k` work natively |
-| **Dynamic Window Titles** | tmux tabs auto-rename to current directory name |
-| **Cursor Shape Sync** | Block `█` in Normal mode, Beam `│` in Insert — synced through tmux |
-| **Unified Status Bar** | `vim-tpipeline` embeds Neovim's (native, plugin-free) statusline directly into tmux's status bar |
-| **Session Persistence** | `tmux-continuum` auto-saves every 15 min; `tmux-resurrect` restores on start |
-| **Clipboard Sync** | tmux copy mode + Neovim yanks both write to OS system clipboard |
-| **Relative Line Numbers** | `relativenumber = true` — jump distances shown instantly beside every line |
-| **Scroll Context** | `scrolloff = 8` — always 8 lines of context above/below cursor |
-| **Smooth Scrolling** | `smoothscroll = true` — pixel-smooth `Ctrl-D`/`Ctrl-U` scrolling (0.10+) |
-| **Sign Column** | `signcolumn = "yes"` — always visible, no layout shift from diagnostics |
-| **Persistent Undo** | `undofile = true` — undo history survives closing Neovim |
-| **Smart Search** | `ignorecase` + `smartcase` — case-insensitive unless you type a capital |
-| **Treesitter Auto-install** | `auto_install = true` — parsers install automatically for any new filetype |
-| **Treesitter Folding** | `vim.treesitter.foldexpr()` — syntax-aware async code folding (0.11+) |
-| **LSP Inlay Hints** | `Space ti` toggles inline type annotations & parameter names (0.10+) |
-| **Snippet Engine** | Built-in `vim.snippet` with `Tab`/`Shift-Tab` tabstop navigation (0.10+) |
-| **Native LSP Config** | Server configs in `lsp/*.lua` directory files (0.11+), no `nvim-lspconfig` |
-| **Code Spell Check** | `cspell_ls` LSP flags misspellings as diagnostics — fix via `Space ca` |
-| **Spellcheck in prose** | Spell check auto-enabled for `markdown`, `text`, `gitcommit` buffers |
-| **`.env` → shell filetype** | `.env`, `.env.local`, `.env.production` etc. open with `sh` syntax & LSP |
-| **Trackpad Scroll in Neovim** | Mouse scroll wheel / trackpad moves cursor line by line in Normal mode |
+| Feature                       | Detail                                                                                           |
+| :---------------------------- | :----------------------------------------------------------------------------------------------- |
+| **macOS Option Key**          | `option_as_alt = "Both"` in Alacritty → `Alt+j`/`Alt+k` work natively                            |
+| **Dynamic Window Titles**     | tmux tabs auto-rename to current directory name                                                  |
+| **Cursor Shape Sync**         | Block `█` in Normal mode, Beam `│` in Insert — synced through tmux                               |
+| **Unified Status Bar**        | `vim-tpipeline` embeds Neovim's (native, plugin-free) statusline directly into tmux's status bar |
+| **Session Persistence**       | `tmux-continuum` auto-saves every 15 min; `tmux-resurrect` restores on start                     |
+| **Clipboard Sync**            | tmux copy mode + Neovim yanks both write to OS system clipboard                                  |
+| **Relative Line Numbers**     | `relativenumber = true` — jump distances shown instantly beside every line                       |
+| **Scroll Context**            | `scrolloff = 8` — always 8 lines of context above/below cursor                                   |
+| **Smooth Scrolling**          | `smoothscroll = true` — pixel-smooth `Ctrl-D`/`Ctrl-U` scrolling (0.10+)                         |
+| **Sign Column**               | `signcolumn = "yes"` — always visible, no layout shift from diagnostics                          |
+| **Persistent Undo**           | `undofile = true` — undo history survives closing Neovim                                         |
+| **Smart Search**              | `ignorecase` + `smartcase` — case-insensitive unless you type a capital                          |
+| **Treesitter Auto-install**   | `auto_install = true` — parsers install automatically for any new filetype                       |
+| **Treesitter Folding**        | `vim.treesitter.foldexpr()` — syntax-aware async code folding (0.11+)                            |
+| **LSP Inlay Hints**           | `Space ti` toggles inline type annotations & parameter names (0.10+)                             |
+| **Snippet Engine**            | Built-in `vim.snippet` with `Tab`/`Shift-Tab` tabstop navigation (0.10+)                         |
+| **Native LSP Config**         | Server configs in `lsp/*.lua` directory files (0.11+), no `nvim-lspconfig`                       |
+| **Code Spell Check**          | `cspell_ls` LSP flags misspellings as diagnostics — fix via `Space ca`                           |
+| **Spellcheck in prose**       | Spell check auto-enabled for `markdown`, `text`, `gitcommit` buffers                             |
+| **`.env` → shell filetype**   | `.env`, `.env.local`, `.env.production` etc. open with `sh` syntax & LSP                         |
+| **Trackpad Scroll in Neovim** | Mouse scroll wheel / trackpad moves cursor line by line in Normal mode                           |
